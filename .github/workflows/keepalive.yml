@@ -18,10 +18,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install headless browser
-        run: |
-          pip install playwright
-          python -m playwright install --with-deps chromium
+      - name: Install Playwright (uses the Chrome already on the runner)
+        run: pip install playwright
 
       - name: Visit the app
         env:
@@ -33,7 +31,7 @@ jobs:
 
           url = os.environ["APP_URL"]
           with sync_playwright() as p:
-              browser = p.chromium.launch()
+              browser = p.chromium.launch(channel="chrome")
               page = browser.new_page()
               page.goto(url, wait_until="domcontentloaded", timeout=90000)
 
